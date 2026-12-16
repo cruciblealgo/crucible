@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: crucible_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-crucible}
+      POSTGRES_USER: ${POSTGRES_USER:-crucible}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crucible_local_dev}
+    volumes:
+      - crucible_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crucible} -d ${POSTGRES_DB:-crucible}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crucible_web
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      SELF_HOSTED: "true"
+      NEXT_PUBLIC_SELF_HOSTED: "true"
+      PAPER_TRADING: ${PAPER_TRADING:-true}
+      ALPACA_PAPER: ${ALPACA_PAPER:-true}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-crucible}:${POSTGRES_PASSWORD:-crucible_local_dev}@db:5432/${POSTGRES_DB:-crucible}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-crucible-local-dev-32-byte-secret-key}
+      ENABLE_SELF_HOSTED_EMAILS: "false"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crucible_worker
+    restart: unless-stopped
+    command: ["npx", "tsx", "src/worker/algo-worker.ts"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      SELF_HOSTED: "true"
+      PAPER_TRADING: ${PAPER_TRADING:-true}
+      ALPACA_PAPER: ${ALPACA_PAPER:-true}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-crucible}:${POSTGRES_PASSWORD:-crucible_local_dev}@db:5432/${POSTGRES_DB:-crucible}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-crucible-local-dev-32-byte-secret-key}
+      WORKER_POLL_INTERVAL_MS: ${WORKER_POLL_INTERVAL_MS:-60000}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  crucible_pgdata:

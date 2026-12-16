@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { normalizeUpstoxDailyCandles, upstoxTradedValue } from '../src/lib/universe/upstox-research-evidence';
+import { normalizeDhanDailyHistory, parseDhanCashInstruments } from '../src/lib/universe/dhan-research-evidence';
+import { prepareResearchRelease, researchReleaseSchema } from '../src/lib/universe/research-release';
+import { readFileSync } from 'node:fs';
+import { normalizeNseQuoteObservation } from '../src/lib/universe/nse-research-evidence';
+import { validateQuoteEvent } from '../src/lib/universe/contracts';
+
+const body = { status: 'success', data: { candles: [['2025-12-29T00:00:00+05:30', 1554.9, 1558.1, 1543.6, 1545.6, 5972105, 0]] } };
+const candles = normalizeUpstoxDailyCandles(body, 'NSE_EQ|INE002A01018');
+assert.equal(candles[0].close, '1545.6');
+assert.equal(upstoxTradedValue(candles[0]).toString(), '9230485488');
+assert.throws(() => normalizeUpstoxDailyCandles({ status: 'success', data: { candles: [['2025-12-29T00:00:00+05:30', 10, 9, 8, 11, 1, 0]] } }), /OHLC_INVALID/);
+assert.throws(() => normalizeUpstoxDailyCandles({ status: 'success', data: { candles: [body.data.candles[0], body.data.candles[0]] } }), /DUPLICATE_CANDLE/);
+const dhan = normalizeDhanDailyHistory({ open: [100], high: [110], low: [90], close: [105], volume: [1000], timestamp: [1766965800] });
+assert.equal(dhan[0].close, '105');
+assert.throws(() => normalizeDhanDailyHistory({ open: [100, 101], high: [110], low: [90], close: [105], volume: [1000], timestamp: [1766965800] }), /ARRAY_LENGTH_INVALID/);
+const instruments = parseDhanCashInstruments('EXCH_ID,SEGMENT,SECURITY_ID,ISIN,INSTRUMENT,SYMBOL_NAME,DISPLAY_NAME,INSTRUMENT_TYPE,SERIES,LOT_SIZE,TICK_SIZE\nNSE,E,1333,INE002A01018,EQUITY,RELIANCE,RELIANCE LTD,EQ,EQ,1,0.05\nBSE,C,1,NA,FUTCUR,USDINR,USDINR,FUTCUR,NA,1,0.25\n', 'NSE');
+assert.equal(instruments.length, 1);
+assert.equal(instruments[0].security_id, '1333');
+assert.equal(instruments[0].tick_size, '0.05');
+
+const releasePath = 'data/india-research-evidence/upstox-reliance-2025-12-29-2026-01-05/release.json';
+const release = researchReleaseSchema.parse(JSON.parse(readFileSync(releasePath, 'utf8')));
+assert.equal(release.provider, 'UPSTOX_V3_DAILY_HISTORY');
+assert.equal(release.bars.length, 6);
+assert.equal(release.corporate_action_coverage, 'NOT_LICENSED');
+assert.throws(() => prepareResearchRelease(release, '2025-12-30', '2026-01-05', '2025-12-29'), /CORPORATE_ACTION_COVERAGE_REQUIRED/);
+assert.equal(release.listings[0].tick_size, '0.1', 'Upstox paise tick size is converted to rupees');
+assert.equal(release.fee_schedule.schedule_id, 'UNVERIFIED_ZERO_COST_NOT_FOR_PRODUCTION');
+const nse = normalizeNseQuoteObservation({ symbol: 'RELIANCE', openPrice: 100, highPrice: 101, lowPrice: 99, preClosePrice: 100, lastTradedPrice: 100.5, change: 0.5, perChange: 0.5, volume: 1000, fiftyTwoWeekHigh: 110, fiftyTwoWeekLow: 90, latestTimestamp: '2026-11-20 15:30:00', updatedAt: 'retrieved', source: 'NSE_OFFICIAL_MCP' }, crypto.randomUUID(), '2026-11-20T10:01:00Z');
+assert.equal(nse.source_timestamp, '2026-11-20T15:30:00+05:30');
+assert.equal(nse.quote.sequence, null);
+assert.equal(nse.quote.bid, null);
+assert.ok(nse.quote.quality_flags.includes('QUOTE_DEPTH_UNAVAILABLE'));
+assert.doesNotThrow(() => validateQuoteEvent(nse.quote));
+assert.throws(() => normalizeNseQuoteObservation({ ...({} as any), source: 'NSE_OFFICIAL_MCP', latestTimestamp: 'bad', lastTradedPrice: 100, volume: 1 }, crypto.randomUUID(), '2026-11-20T10:01:00Z'), /TIMESTAMP_INVALID/);
+console.log('PASS: Dhan/Upstox/NSE provider parsing, real release integrity, tick units, source timestamps and incomplete-coverage fail-closed behavior');

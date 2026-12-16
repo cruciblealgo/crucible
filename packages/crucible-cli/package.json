@@ -1,0 +1,47 @@
+{
+  "name": "crucible-quant-cli",
+  "version": "0.1.1",
+  "description": "Deterministic quant backtesting, market snapshots, human-approved broker rebalancing, and zero-auth MCP server bridge for Claude, Cursor, and Gemini.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "crucible-quant-cli": "bin/crucible.mjs",
+    "crucible": "bin/crucible.mjs",
+    "crucible-mcp": "bin/crucible-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "skills/",
+    ".mcp.json",
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "llms-install.md",
+    "server.json",
+    "smithery.yaml",
+    "gemini-extension.json",
+    ".claude-plugin/",
+    ".cursor-plugin/"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "algorithmic-trading",
+    "backtesting",
+    "quant",
+    "tradier",
+    "alpaca",
+    "nse",
+    "claude",
+    "cursor",
+    "cli"
+  ],
+  "homepage": "https://www.cruciblealgo.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cruciblealgo/crucible-cli.git"
+  }
+}
