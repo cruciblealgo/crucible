@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "crucible": {
+      "command": "npx",
+      "args": ["tsx", "src/mcp/stdio-server.ts"],
+      "env": {
+        "SELF_HOSTED": "true",
+        "PAPER_TRADING": "true",
+        "ALPACA_API_KEY": "${env:ALPACA_API_KEY}",
+        "ALPACA_SECRET_KEY": "${env:ALPACA_SECRET_KEY}",
+        "ALPACA_PAPER": "true"
+      }
+    }
+  }
+}

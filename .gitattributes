@@ -1,0 +1,106 @@
+# ==============================================================================
+# Crucible Community Edition — Public Export Exclusions (.gitattributes)
+# Files marked `export-ignore` are excluded from `git archive` and `export-oss`.
+# ==============================================================================
+
+# ── Internal Agent Tooling & CI ──
+/.agent/ export-ignore
+/.agents/ export-ignore
+/.github/ export-ignore
+/.audit-remediation.md export-ignore
+/.strategy-ir-remediation.md export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/skills-lock.json export-ignore
+
+# ── Internal / SaaS-only Configs & Secrets ──
+/opencode.json export-ignore
+/docker-compose.prod.yml export-ignore
+.env export-ignore
+.env.local export-ignore
+.env.production export-ignore
+/.env.template export-ignore
+/mcpb/server/ export-ignore
+/scratch/ export-ignore
+
+# ── Docs: Export ONLY Public OSS Guides ──
+/docs/* export-ignore
+/docs/GETTING_STARTED.md -export-ignore
+/docs/BROKER_AND_LLM_SETUP.md -export-ignore
+/docs/TROUBLESHOOTING.md -export-ignore
+/docs/execution/ -export-ignore
+/docs/execution/* export-ignore
+/docs/execution/blueprint-certification.json -export-ignore
+/docs/schemas/ -export-ignore
+/docs/schemas/* export-ignore
+/docs/schemas/strategies/ -export-ignore
+/docs/schemas/strategies/* export-ignore
+/docs/schemas/strategies/_manifest.json -export-ignore
+
+# ── Scripts: Export ONLY Active Build / Package / Verification Scripts ──
+/scripts/** export-ignore
+/scripts/pack-mcpb.mjs -export-ignore
+/scripts/verify-production-portfolio-flow.ts -export-ignore
+/scripts/export-oss.mjs -export-ignore
+/scripts/backup_supabase_to_s3.ts -export-ignore
+
+# ── Legacy / Parallel / Unused Root Directories ──
+/archive/ export-ignore
+/backend/ export-ignore
+/backtest/ export-ignore
+/brokers/ export-ignore
+/catalogs/ export-ignore
+/catalyst/ export-ignore
+/chaos/ export-ignore
+/compiler/ export-ignore
+/compliance/ export-ignore
+/examples/ export-ignore
+/execution/ export-ignore
+/frontend/ export-ignore
+/furnace/ export-ignore
+/infra/ export-ignore
+/legal_updated/ export-ignore
+/monitoring/ export-ignore
+/nginx/ export-ignore
+/pilot/ export-ignore
+/prompts/ export-ignore
+/quantpulse-agent-backend/ export-ignore
+/schemas/ export-ignore
+/services/ export-ignore
+/sql/ export-ignore
+/strategies/ export-ignore
+/tools/ export-ignore
+/CRUCIBLE_CONFIDENTIAL_TEAM_MOUS/ export-ignore
+/CRUCIBLE_MASTER_DOCUMENTATION/ export-ignore
+
+# ── Data: Exclude Personal Logs, Training Corpora, Local DBs & Snapshots ──
+/data/** export-ignore
+/data/demo_cache/** -export-ignore
+/data/nse-corporate-actions-2024-2026.json -export-ignore
+
+# ── Public: Exclude Pitch Decks, Sample Exports & Internal Scripts ──
+/public/deck/ export-ignore
+/public/exports/ export-ignore
+/public/googlecae9808daaf74ec2.html export-ignore
+/public/scripts/ export-ignore
+
+# ── Root-Level Internal Reports, PDFs, Legacy Python & Ops Scripts ──
+/*.pdf export-ignore
+/*.py export-ignore
+/*.ps1 export-ignore
+/*.bat export-ignore
+/*.sh export-ignore
+/*.tmp.ts export-ignore
+/*.service export-ignore
+/*.txt export-ignore
+/*.sql export-ignore
+/activate_bedrock_opencode.* export-ignore
+/amplify.yml export-ignore
+/pytest.ini export-ignore
+/verify_expiry_fix.js export-ignore
+/write_footer*.py export-ignore
+/furnace_* export-ignore
+
+# Root-level internal markdown reports (keep README.md only)
+/*.md export-ignore
+/README.md -export-ignore

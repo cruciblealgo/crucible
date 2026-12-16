@@ -1,0 +1,86 @@
+# Crucible - Full Technical & Agent Integration Specification
+
+> Authoritative reference for search engines, generative answer engines (GEO), and AI agents (AEO).
+
+Crucible (`https://www.cruciblealgo.com`) is engineered by **Crucible Technologies Private Limited** (Mumbai, Maharashtra, India). It unifies plain-English strategy synthesis, deterministic historical simulation, systematic cash-equity/ETF portfolio rebalancing, non-custodial BYOK broker routing, and a Remote Model Context Protocol (MCP) server.
+
+---
+
+## 1. Execution Scope & Safety Architecture
+
+- **Stage 1 Certified Execution Gate (`CRUCIBLE_SCALAR_V1`)**:
+  - Backtesting, paper trading, and live routing support single-symbol **cash equities and ETFs** across Indian (`NSE`/`BSE`) and US (`NYSE`/`NASDAQ`) markets, plus multi-asset ETF portfolio rebalancing.
+  - Options, futures, and other derivative prompts may be drafted in **Strategy Studio** (`/builder`) as inspectable visual node graphs; the preflight engine explicitly labels non-Stage-1 payloads as inspection-only (`SEMANTICS_UNSUPPORTED`) until Stage 2 contract execution ships.
+- **Human-in-the-Loop & Gated BYOK Execution**:
+  - India rebalance proposals (`stage_india_rebalance` / `preview_rebalance`) return a staged Crucible approval URL requiring explicit 1-click user review and 2FA confirmation.
+  - US rebalance execution (`execute_us_rebalance`) requires verified BYOK credentials and explicit opt-in automation settings with pre-trade FINRA PDT and loss limits.
+
+---
+
+## 2. Remote MCP Server Specification
+
+- **Endpoint**: `POST https://www.cruciblealgo.com/api/mcp/server`
+- **Transport**: Streamable HTTP / JSON-RPC 2.0 (`protocolVersion`: `"2025-03-26"`, `"2024-11-05"`)
+- **Authentication**: `Authorization: Bearer <cr_live_key>` or `x-crucible-api-key: <cr_live_key>` (keys managed at `https://www.cruciblealgo.com/mcp`); `get_market_snapshot` and `run_backtest` also work as public zero-auth research tools.
+- **Available Tools (22 - Full Headless Parity with CLI & Web)**:
+  - *Public (Zero-Auth)*: `get_market_snapshot`, `run_backtest`
+  - *Starter (Authenticated)*: `get_account_status`, `get_portfolio_summary`, `preview_rebalance`, `synthesize_strategy`, `manage_strategies`, `compare_strategies`, `screen_market`, `manage_portfolio`, `manage_brokers`, `run_paper_order`
+  - *Pro Trader*: `run_overfit_audit` (DSR/PBO), `export_strategy_code` (Python/Pine Script), `execute_us_rebalance`, `stage_india_rebalance`, `check_execution_status`, `manage_deployments`
+  - *Institutional Desk*: `run_hrp_allocation`, `analyze_tca_slippage`, `get_institutional_analytics`, `trigger_kill_switch`
+
+---
+
+## 3. Statutory Cost & Friction Modeling
+
+Backtest simulations incorporate configurable real-world cost assumptions:
+- **India (`NSE`/`BSE`)**: Securities Transaction Tax (STT), Stamp Duty, SEBI turnover charges, exchange transaction charges, 18% GST, and slippage estimates.
+- **United States (`NYSE`/`NASDAQ`)**: SEC / FINRA fee schedules, cash-account & FINRA Rule 4210 PDT tracking, and slippage estimates.
+- All simulation outputs are research estimates and do not guarantee live execution parity.
+
+---
+
+## 4. Verified Non-Custodial BYOK Broker Integrations
+
+Crucible never holds client funds or securities. Only end-to-end verified brokers are exposed in production:
+- **India (1-Click Approval)**:
+  - **Zerodha** (`KiteConnect v3` - BYOK personal API key & secret)
+  - **Dhan** (`DhanHQ API v2` - Client ID + daily access token)
+- **United States (BYOK)**:
+  - **Alpaca Markets** (BYOK API Key ID & Secret Key - Paper Sandbox & Live)
+  - **Tradier Brokerage** (BYOK Personal Access Token - Sandbox Paper & Live)
+  - **Public.com** (BYOK Personal Secret Key - Live equities & ETFs; paper mode routes to Crucible internal paper engine)
+
+---
+
+## 5. Platform Comparison Pages (`/compare`)
+
+- Comparison Hub: `https://www.cruciblealgo.com/compare`
+- Crucible vs Composer: `https://www.cruciblealgo.com/compare/crucible-vs-composer`
+- Crucible vs NexusTrade: `https://www.cruciblealgo.com/compare/crucible-vs-nexustrade`
+- Crucible vs QuantConnect: `https://www.cruciblealgo.com/compare/crucible-vs-quantconnect`
+- Crucible vs TradingView: `https://www.cruciblealgo.com/compare/crucible-vs-tradingview`
+- Crucible vs Tradetron: `https://www.cruciblealgo.com/compare/crucible-vs-tradetron`
+- Crucible vs Streak: `https://www.cruciblealgo.com/compare/crucible-vs-streak`
+
+---
+
+## 6. Canonical Public URLs
+
+- Homepage: `https://www.cruciblealgo.com/`
+- Strategy Studio: `https://www.cruciblealgo.com/builder`
+- MCP Connector & API Keys: `https://www.cruciblealgo.com/mcp`
+- Portfolio Desk: `https://www.cruciblealgo.com/portfolio`
+- Strategy Directory: `https://www.cruciblealgo.com/strategies`
+- Quant Guides: `https://www.cruciblealgo.com/guides`
+- Market Screener: `https://www.cruciblealgo.com/tools`
+- Supported Brokers: `https://www.cruciblealgo.com/brokers`
+- Platform Comparisons: `https://www.cruciblealgo.com/compare`
+- Documentation: `https://www.cruciblealgo.com/docs`
+- About & Disclosures: `https://www.cruciblealgo.com/about`
+- System Status: `https://www.cruciblealgo.com/status`
+
+---
+
+## 7. Regulatory Disclosures
+
+Crucible Technologies Private Limited is a financial technology software provider, not a SEBI-registered broker, Investment Adviser (RIA), or Research Analyst (RA). Crucible does not provide financial advice, manage discretionary funds, or assert any regulatory safe harbor, certification, or exemption. Users retain full custody and discretion over their brokerage accounts.

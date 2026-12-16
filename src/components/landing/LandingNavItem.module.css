@@ -1,0 +1,115 @@
+.tooltip {
+  --nav-tooltip-offset: -4px;
+
+  z-index: 60;
+  width: min(18rem, calc(100vw - 2rem));
+  padding: 0.875rem;
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  background: #111114;
+  color: #ffffff;
+  opacity: 1;
+  transition: opacity 160ms var(--ease-out-expo);
+}
+
+.tooltip[data-side="top"] {
+  --nav-tooltip-offset: 4px;
+}
+
+.tooltip[data-state="closed"] {
+  opacity: 0;
+}
+
+@starting-style {
+  .tooltip[data-state="delayed-open"],
+  .tooltip[data-state="instant-open"] {
+    opacity: 0;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.icon {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: #18181c;
+  color: #d4d4d8;
+}
+
+.mcpIcon {
+  color: #818cf8;
+}
+
+.title {
+  min-width: 0;
+  flex: 1;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.arrow {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: 0 0 auto;
+  color: #a1a1aa;
+}
+
+.description {
+  margin-top: 0.625rem;
+  color: #a1a1aa;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.tooltipArrow {
+  fill: #111114;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tooltip {
+    transition:
+      opacity 160ms var(--ease-out-expo),
+      transform 160ms var(--ease-out-expo);
+  }
+
+  .tooltip[data-state="closed"] {
+    transform: translateY(var(--nav-tooltip-offset)) scale(0.97);
+  }
+
+  @starting-style {
+    .tooltip[data-state="delayed-open"],
+    .tooltip[data-state="instant-open"] {
+      transform: translateY(var(--nav-tooltip-offset)) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    transition: opacity 100ms ease-out;
+  }
+
+  .tooltip[data-state="closed"] {
+    transform: none;
+  }
+
+  @starting-style {
+    .tooltip[data-state="delayed-open"],
+    .tooltip[data-state="instant-open"] {
+      transform: none;
+    }
+  }
+}

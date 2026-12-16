@@ -1,0 +1,15 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      crucibleApiKey:
+        type: string
+        title: Crucible API Key (Optional)
+        description: Optional Bearer key for authenticated portfolio and staged rebalance previews. Leave blank for zero-auth public market snapshots and backtesting.
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "crucible-quant-cli", "mcp"],
+      env: config.crucibleApiKey ? { CRUCIBLE_API_KEY: config.crucibleApiKey } : {}
+    })
