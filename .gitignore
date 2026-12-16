@@ -1,0 +1,122 @@
+# ═══════════════════════════════════════════════════════════
+# Master Engine Fleet — Git Ignore
+# ═══════════════════════════════════════════════════════════
+
+# ── Environment & Secrets ──
+.env
+.env.local
+.env.*.local
+.env*
+!.env.example
+.vercel
+config/broker-developer-keys.json
+*-secret.txt
+*secret*.txt
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# ── Node / Next.js / Dependencies ──
+node_modules/
+/node_modules
+/.next/
+/out/
+frontend/.next/
+frontend/out/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+/coverage
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Logs & Debug ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── IDE ──
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# ── OS & Certs ──
+.DS_Store
+# ── Local Cache & Data ──
+data/users/
+data/us-snapshots/
+data/us-instruments/
+data/us-lean-bundles*/
+data/india-research-evidence/
+*.parquet
+
+# ── Runtime Data & Caches ──
+dedup_cache.db
+*.db
+*.sqlite
+*.sqlite3
+data/backtest_cache/
+data/*.png
+data/telemetry_intel.json
+scratch/
+.playwright-mcp/
+/*.png
+walkthrough.md
+*.mp4
+recordings/
+
+# ── Large Model Weights & 100MB+ Datasets ──
+*.tar.gz
+*.zip
+data/furnace_sft_*.jsonl
+data/demo_cache/*USDT.json
+data/demo_cache/*GOLD*.json
+data/demo_cache/*SILVER*.json
+data/demo_cache/*CRUDE*.json
+data/demo_cache/*COPPER*.json
+data/demo_cache/*NAT*.json
+checkpoints/
+models/
+furnace_weights/
+
+# ── Backend virtualenv (all paths) ──
+backend/venv/
+**/venv/
+
+# ── Skill assets (music, large media) ──
+.agents/skills/brag/assets/music/
+
+.gstack/
+
+# ── Local Tools & Mirofish Runtime ──
+tools/mirofish/
+!tools/mirofish/README_CRUCIBLE.md
+!tools/mirofish/README.md
+!tools/mirofish/start-mirofish.ps1
+
+# -- Supabase local CLI temp --
+supabase/.temp/
+
+test-results/
+
+# ── Rust / PyO3 build artifacts ──
+services/backtest-runner/rust/target/
+*.whl
+
+mcpb/server/

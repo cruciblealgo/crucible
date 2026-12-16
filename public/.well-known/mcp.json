@@ -1,0 +1,45 @@
+{
+  "schema_version": "2025-03-26",
+  "name": "crucible-quant-mcp",
+  "display_name": "Crucible Remote MCP Server",
+  "description": "Streamable HTTP JSON-RPC 2.0 MCP server with full headless parity for US (NYSE/NASDAQ) and India (NSE/BSE) research, strategy synthesis, DSR/PBO overfit audits, Python/Pine export, portfolio/HRP/TCA analytics, paper trading, and gated BYOK execution (Zerodha, Dhan, Alpaca, Tradier, Public.com).",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.cruciblealgo.com/api/mcp/server",
+    "protocol_versions": ["2025-03-26", "2024-11-05"]
+  },
+  "authentication": {
+    "type": "bearer",
+    "header": "Authorization",
+    "setup_url": "https://www.cruciblealgo.com/mcp",
+    "cli_login": "crucible login <cr_live_key>",
+    "public_tools": ["get_market_snapshot", "run_backtest"]
+  },
+  "tools": [
+    { "name": "get_market_snapshot", "tier": "public", "readOnly": true, "description": "Live India (NSE) and US (NYSE/NASDAQ) quotes, benchmarks, and movers." },
+    { "name": "run_backtest", "tier": "public", "readOnly": true, "description": "Daily cash-equity backtest with statutory cost modeling." },
+    { "name": "get_account_status", "tier": "starter", "readOnly": true, "description": "Authenticated user email/ID, subscription tier, quotas, usage, and verified brokers." },
+    { "name": "get_portfolio_summary", "tier": "starter", "readOnly": true, "description": "Read-only portfolio balances and holdings across Zerodha, Dhan, Alpaca, Tradier, and Public.com." },
+    { "name": "preview_rebalance", "tier": "starter", "readOnly": true, "description": "Read-only rebalance share deltas, statutory fees, and 2FA approval URL." },
+    { "name": "preview_tax_loss_harvest", "tier": "starter", "readOnly": true, "description": "Scan or stage non-custodial Tax-Loss Harvesting paired SELL/BUY proxy legs with US 30-day wash-sale & India same-day delivery guards." },
+    { "name": "synthesize_strategy", "tier": "starter", "readOnly": true, "description": "Compile plain-English rules into StrategyMasterSchema JSON/graph." },
+    { "name": "manage_strategies", "tier": "starter", "readOnly": false, "description": "List, get, save, or delete saved strategies." },
+    { "name": "compare_strategies", "tier": "starter", "readOnly": true, "description": "Compare 2-4 strategy archetypes against Buy & Hold." },
+    { "name": "screen_market", "tier": "starter", "readOnly": true, "description": "Filter US and India stocks via Market Screener rules." },
+    { "name": "manage_portfolio", "tier": "starter", "readOnly": false, "description": "List, get, or save target portfolio baskets and weights." },
+    { "name": "manage_brokers", "tier": "starter", "readOnly": true, "description": "List verified brokers, probe health, or read holdings/balances (secrets are CLI-only)." },
+    { "name": "run_paper_order", "tier": "starter", "readOnly": false, "description": "Submit or check US paper orders (Alpaca, Tradier, Public.com internal paper)." },
+    { "name": "run_overfit_audit", "tier": "pro", "readOnly": true, "description": "Survival grade, Deflated Sharpe (DSR), Haircut Sharpe, and PBO audit." },
+    { "name": "export_strategy_code", "tier": "pro", "readOnly": true, "description": "Export strategy to standalone Python or TradingView Pine Script v5." },
+    { "name": "execute_us_rebalance", "tier": "pro", "readOnly": false, "description": "Execute US PAPER rebalance or stage LIVE 2FA approval URL (Alpaca, Tradier, Public.com)." },
+    { "name": "stage_india_rebalance", "tier": "pro", "readOnly": false, "description": "Stage NSE/BSE LIMIT CNC basket handoff for Zerodha or Dhan with 1-click review URL." },
+    { "name": "check_execution_status", "tier": "pro", "readOnly": true, "description": "Check US rebalance batch or India two-stage run status." },
+    { "name": "manage_deployments", "tier": "pro", "readOnly": false, "description": "List, pause, or resume automated strategy bot deployments." },
+    { "name": "run_hrp_allocation", "tier": "institutional", "readOnly": true, "description": "Compute Hierarchical Risk Parity (HRP) inverse-variance portfolio allocations." },
+    { "name": "analyze_tca_slippage", "tier": "institutional", "readOnly": true, "description": "Analyze TCA slippage, fill rate, and executed notional." },
+    { "name": "get_institutional_analytics", "tier": "institutional", "readOnly": true, "description": "Query market regime, risk monitor, TCA, and positions summary." },
+    { "name": "trigger_kill_switch", "tier": "institutional", "readOnly": false, "description": "Trigger emergency kill-switch to cancel open orders and halt trading." }
+  ],
+  "documentation_url": "https://www.cruciblealgo.com/mcp",
+  "llms_txt": "https://www.cruciblealgo.com/llms.txt"
+}

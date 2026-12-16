@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cruciblealgo/crucible",
+  "description": "Free & Open-Source (AGPL-3.0) local quant backtesting, Tax-Loss Harvesting & BYOK broker MCP.",
+  "version": "1.0.2",
+  "repository": {
+    "url": "https://github.com/cruciblealgo/crucible",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/cruciblealgo/crucible/releases/download/v1.0.2/crucible.mcpb",
+      "fileSha256": "8ea1317e0c188a58fa72d732c5024edb099cf94d51b4461897a282530303ca81",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SELF_HOSTED",
+          "description": "Run 100% locally with all 25 tools unlocked (default: true).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "PAPER_TRADING",
+          "description": "Default all trade & rebalance tools to Paper / Dry-Run mode (default: true).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "ALPACA_API_KEY",
+          "description": "Your Alpaca Paper or Live API Key ID (100% BYOK).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "ALPACA_SECRET_KEY",
+          "description": "Your Alpaca Paper or Live Secret Key (100% BYOK).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "NVIDIA_API_KEY",
+          "description": "Optional free personal NVIDIA NIM key from https://build.nvidia.com for AI strategy synthesis.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

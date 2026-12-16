@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.cruciblealgo/crucible-mcp",
+  "title": "Crucible Quant & Trading MCP",
+  "description": "Deterministic US & India equity/ETF backtesting, live market snapshots, and human-approved broker rebalance previews.",
+  "version": "0.1.1",
+  "websiteUrl": "https://www.cruciblealgo.com/mcp",
+  "repository": {
+    "url": "https://github.com/cruciblealgo/crucible-cli",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "crucible-quant-cli",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CRUCIBLE_API_KEY",
+          "description": "Optional Crucible Connection Key for authenticated portfolio and staged rebalance previews. Leave unset for zero-auth market snapshots and backtesting.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.cruciblealgo.com/api/mcp/server"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "contract_version": "1.0.0",
+  "generated_by": "Stage 5 blueprint certification gate",
+  "default_status": "DRAFT",
+  "default_execution": "SEMANTICS_UNSUPPORTED",
+  "certification_states": [
+    "DRAFT",
+    "SEMANTICS_VERIFIED",
+    "ENGINE_SUPPORTED",
+    "DATA_AVAILABLE",
+    "CONFORMANCE_VERIFIED"
+  ],
+  "invariant": "A blueprint is executable only when every state is verified for the exact engine, data snapshot, and canonical IR hash. Normalized IR or a successful schema parse is not certification.",
+  "blueprints": {}
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "name": "Crucible Community Edition",
+  "description": "100% Free & Open-Source (AGPL-3.0), Local-First / Self-Hosted quantitative backtesting, US 30-day Wash-Sale & Tax-Loss Harvesting, and multi-broker BYOK MCP server.",
+  "license": "AGPL-3.0",
+  "repository": "https://github.com/cruciblealgo/crucible",
+  "pricing": "free",
+  "selfHosted": true,
+  "transport": "stdio",
+  "privacy": "Runs 100% locally on your machine or your own cloud. Zero telemetry, zero paywalls, and zero third-party middleman.",
+  "claim": "glama_claim_d8dN8aiDKUQVovlYFVt2iyUdEzi6NQCO"
+}
