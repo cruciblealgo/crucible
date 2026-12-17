@@ -1,0 +1,88 @@
+# Crucible - Describe a Trade. Forge the Strategy.
+
+> Plain-English quantitative strategy studio, US & India cash-equity backtesting, systematic portfolio rebalancing, non-custodial BYOK broker routing, and Remote MCP Server (`https://www.cruciblealgo.com`).
+
+Crucible (`https://www.cruciblealgo.com`) is quantitative trading and portfolio rebalancing software engineered by Crucible Technologies Private Limited (Mumbai, India). Users write trading and rebalancing rules in plain English, inspect structured 7-node strategy graphs, run historical simulations with statutory cost modeling and Deflated Sharpe (DSR) overfit guards, and route orders non-custodially through their own connected brokers, or connect AI agents via Crucible's Remote MCP Server.
+
+---
+
+## 1. Core Capabilities
+
+1. **Strategy Studio (`/builder`)**:
+   - Synthesizes plain-English trading and rebalancing rules into inspectable, white-box 7-node execution graphs and structured JSON specifications (`StrategyMasterSchema`).
+   - Exports deterministic Python and Pine Script source code on Pro Trader and Advisor tiers.
+   - **Stage 1 Execution Scope**: Backtest, Paper, and Live execution support single-symbol cash equities and ETFs across India (NSE/BSE) and US (NYSE/NASDAQ) markets.
+2. **Historical Backtesting & Overfit Shield**:
+   - Multi-year US and India equity & ETF simulations with configurable brokerage, Indian Securities Transaction Tax (STT), stamp duty, SEBI turnover fees, exchange charges, 18% GST, US SEC/FINRA regulatory fees, and slippage assumptions.
+   - Statistical validation via **Deflated Sharpe Ratio (DSR)** and **Probability of Backtest Overfitting (PBO)**.
+3. **Portfolio Desk (`/portfolio`)**:
+   - Build and rebalance US and India cash-equity & ETF baskets with configurable capital, target weights, and drift corridors.
+   - **Human-in-the-loop approval (India)** via 1-click consent links and **explicitly gated BYOK execution (US)** with FINRA PDT and pre-trade risk limits.
+4. **Remote MCP Server (`/mcp` | `/api/mcp/server`)**:
+   - Streamable HTTP JSON-RPC 2.0 endpoint (`protocolVersion` `2025-03-26` / `2024-11-05`) authenticated via scoped Bearer API keys (`cr_live_*`), plus zero-auth public research tools (`get_market_snapshot`, `run_backtest`).
+   - Compatible with Claude, ChatGPT, Gemini, Cursor, Antigravity, Windsurf, VS Code, and Cline.
+   - Exposed MCP Tools (22 total - full parity with CLI & Web):
+     - Public (zero-auth): `get_market_snapshot`, `run_backtest`
+     - Starter (authenticated): `get_account_status`, `get_portfolio_summary`, `preview_rebalance`, `synthesize_strategy`, `manage_strategies`, `compare_strategies`, `screen_market`, `manage_portfolio`, `manage_brokers`, `run_paper_order`
+     - Pro Trader: `run_overfit_audit`, `export_strategy_code`, `execute_us_rebalance`, `stage_india_rebalance`, `check_execution_status`, `manage_deployments`
+     - Institutional Desk: `run_hrp_allocation`, `analyze_tca_slippage`, `get_institutional_analytics`, `trigger_kill_switch`
+   - Headless CLI (`crucible`): `login`, `logout`, `whoami`, `snapshot`, `backtest`, `compare`, `screener`, `synthesize`, `strategies`, `audit`, `export`, `portfolio`, `rebalance`, `hrp`, `tca`, `broker`, `paper`, `bots`, `kill-switch`, `mcp` (supports `--json` on every command).
+
+---
+
+## 2. Verified Supported Brokers (100% Non-Custodial BYOK)
+
+Crucible never holds client funds or securities. Only end-to-end verified brokers are exposed in production:
+- **India (NSE & BSE - 1-Click Approval)**:
+  - **Zerodha (KiteConnect v3)** - BYOK personal API key & secret.
+  - **Dhan (DhanHQ API v2)** - Client ID + daily access token.
+- **United States (NYSE & NASDAQ - BYOK)**:
+  - **Alpaca Markets** - BYOK API Key ID & Secret Key (Paper Sandbox & Live).
+  - **Tradier Brokerage** - BYOK Personal Access Token (Sandbox Paper & Live).
+  - **Public.com** - BYOK Personal Secret Key (Live equities & ETFs; paper mode routes to Crucible internal paper engine).
+
+---
+
+## 3. Pricing Tiers
+
+- **Starter**: `$0 / INR 0` forever - 5 AI prompts/day, 1 linked broker (Alpaca, Tradier, Public.com, Zerodha, or Dhan), 1-year backtests, survival grade & overfit warnings.
+- **Pro Trader**: `$29/month` or `INR 999/month (+18% GST)` - 30 AI prompts/day, live broker routing, systematic rebalancing, Python & Pine Script export, DSR/PBO overfit checks.
+- **Advisor & Desk**: `$199/month` or `INR 4,999/month (+18% GST)` - 80 prompts/day, 10+ client portfolio slots, branded 1-click client consent links, timestamped audit CSV exports, white-label controls.
+
+---
+
+## 4. Platform Comparisons (`/compare`)
+
+- [Platform Comparisons Hub](https://www.cruciblealgo.com/compare)
+- [Crucible vs Composer](https://www.cruciblealgo.com/compare/crucible-vs-composer)
+- [Crucible vs NexusTrade](https://www.cruciblealgo.com/compare/crucible-vs-nexustrade)
+- [Crucible vs QuantConnect](https://www.cruciblealgo.com/compare/crucible-vs-quantconnect)
+- [Crucible vs TradingView](https://www.cruciblealgo.com/compare/crucible-vs-tradingview)
+- [Crucible vs Tradetron](https://www.cruciblealgo.com/compare/crucible-vs-tradetron)
+- [Crucible vs Streak](https://www.cruciblealgo.com/compare/crucible-vs-streak)
+
+---
+
+## 5. Official Pages, Blueprints & Machine-Readable Endpoints
+
+- [Homepage](https://www.cruciblealgo.com)
+- [Strategy Studio](https://www.cruciblealgo.com/builder)
+- [MCP Connector & API Keys](https://www.cruciblealgo.com/mcp)
+- [Portfolio Desk](https://www.cruciblealgo.com/portfolio)
+- [Strategy Directory & Blueprints](https://www.cruciblealgo.com/strategies)
+- [Quant Guides](https://www.cruciblealgo.com/guides)
+- [Market Screener](https://www.cruciblealgo.com/tools)
+- [Supported Brokers](https://www.cruciblealgo.com/brokers)
+- [Documentation](https://www.cruciblealgo.com/docs)
+- [About & Compliance](https://www.cruciblealgo.com/about)
+- [Sitemap](https://www.cruciblealgo.com/sitemap.xml)
+- [Full Technical Reference](https://www.cruciblealgo.com/llms-full.txt)
+- [MCP Discovery Manifest](https://www.cruciblealgo.com/.well-known/mcp.json)
+- [AI Resource Catalog](https://www.cruciblealgo.com/.well-known/ai-catalog.json)
+
+---
+
+## 6. Legal & Regulatory Disclosure
+
+- **Legal Entity**: Crucible Technologies Private Limited (Mumbai, Maharashtra, India)
+- **Software-Only Statement**: Crucible provides independent quantitative research and broker-integration software and is not a SEBI-registered broker, Investment Adviser (RIA), or Research Analyst (RA). Crucible does not claim a regulatory safe harbor, certification, or exemption. Trading and systematic investing involve market and technology risks; past backtest performance does not guarantee future results.

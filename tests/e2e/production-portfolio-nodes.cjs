@@ -1,0 +1,74 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const A = '11111111-1111-4111-8111-111111111111';
+const B = '22222222-2222-4222-8222-222222222222';
+const release = { dataset_id: '33333333-3333-4333-8333-333333333333', release_hash: `sha256:${'a'.repeat(64)}`, provider: 'TEST VERIFIED', created_at: '2026-01-01T00:00:00Z', period_start: '2025-12-26', period_end: '2026-02-02', listings: 2, listing_records: [{ listing_id: A, exchange: 'NSE', tradingsymbol: 'OFFLINEA' }, { listing_id: B, exchange: 'NSE', tradingsymbol: 'OFFLINEB' }] };
+const portfolio = { strategy_name: 'Production conditional portfolio', strategyName: 'Production conditional portfolio', config_type: 'PORTFOLIO_REBALANCE', market_segment: 'etfs', portfolio_assets: [{ sym: 'OFFLINEA', weightPct: 60 }, { sym: 'OFFLINEB', weightPct: 40 }], rebalance_cadence: 'MONTHLY', drift_tolerance_pct: 1, rebalance_policy: { cash_reserve_weight: '0', minimum_trade_value: '1' }, risk_management: { initial_capital: 10000 } };
+const spec = { identified_archetype: 'PORTFOLIO_REBALANCE', confidence_score: 0.95, plain_english_summary: 'Conditional portfolio test.', hindi_summary: null, parsed_parameters: {}, ambiguities_detected: [], assumptions_and_clarifications: [], unset_required_fields: [], compliance: { all_fields_user_specified: true, field_source_log: {} }, resolved_strategy: portfolio };
+function revisionBody(body, parent) {
+ const root = body.strategy_ir.conditional_root;
+ const canonical = { schema_version: 'CRUCIBLE_PORTFOLIO_CONDITIONAL_IR_V1', strategy_id: body.strategy_id || '44444444-4444-4444-8444-444444444444', portfolio_id: '55555555-5555-4555-8555-555555555555', strategy_revision: parent + 1, base_currency: 'INR', root, rebalance: { cadence: 'MONTHLY', drift_tolerance_weight: '0.01', minimum_trade_value: '1', cash_reserve_weight: '0' }, execution: { evidence: 'DAILY_RAW_OHLC', fill_policy: 'NEXT_SESSION_CONSERVATIVE_LIMIT', limit_buffer_weight: '0.01', max_participation_weight: '1', max_order_notional: null, short_selling: false, leverage: false, fractional_orders: false }, data_policy: { adjustment: 'RAW_WITH_VERSIONED_CORPORATE_ACTIONS', missing_data: 'FAIL_CLOSED', point_in_time_listings: true, corporate_actions_required: true } };
+ return { success: true, revision: { strategy_id: canonical.strategy_id, portfolio_id: canonical.portfolio_id, revision: parent + 1, ir_hash: `sha256:${'b'.repeat(64)}`, canonical_ir: canonical }, portfolio_ir: canonical };
+}
+function result(revision) { return { success: true, run_id: '66666666-6666-4666-8666-666666666666', revision, result_hash: `sha256:${'c'.repeat(64)}`, engine: 'CRUCIBLE_PORTFOLIO_CASH_V1', final_equity: '10000', total_fees: '0', initial_capital: '10000', cash: '10000', metrics: {}, equity_curve: [{ date: '2025-12-30', equity: '10000' }], daily: [{ session_date: '2025-12-30', cash: '10000' }], period: { sessions: 1, warmup: '2025-12-29' }, coverage: { expected: 1, covered: 1 }, proposals: [{ proposal_id: '77777777-7777-4777-8777-777777777777', proposal: { legs: [{ leg_id: 'L1', listing_id: A, tradingsymbol: 'OFFLINEA', side: 'BUY', quantity: 1, limit_price: '100', blocked_reason_codes: [] }] } }], fills: [], positions: [], open_intents: [], dormant_intents: [] }; }
+(async () => {
+ const browser = await chromium.launch({ headless: true });
+ const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+ const errors = []; const revisions = [];
+ page.on('pageerror', error => errors.push(error.message));
+ try {
+  await page.route('**/api/ai-builder', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, synthesis_spec: spec, synthesisSpec: spec, data: { ...portfolio, symbol: 'NIFTYBEES', timeframe: '1d' }, explanation: spec.plain_english_summary, unset_required_fields: [], is_backtest_ready: true }) }));
+  await page.route('**/api/ai-builder/outcome', route => route.fulfill({ status: 200, body: '{}' }));
+  await page.route('**/api/chart/**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await page.route('**/api/market-intelligence**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await page.route('**/api/intel**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await page.route('**/api/execution/preflight', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, preflight: { BACKTEST: { status: 'SUPPORTED', engine: 'CRUCIBLE_PORTFOLIO_CASH_V1', issues: [], limitations: [] } } }) }));
+  await page.route('**/api/india/portfolio/research-releases', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, releases: [release] }) }));
+  await page.route('**/api/india/portfolio/revisions', async route => { const body = route.request().postDataJSON(); revisions.push(body); const parent = body.parent_revision || 0; await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(revisionBody(body, parent)) }); });
+  await page.route('**/api/india/portfolio/backtest', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(result(route.request().postDataJSON().strategy_revision)) }));
+  await page.route('**/api/portfolio/baskets/handoff', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, plan_hash: `sha256:${'d'.repeat(64)}`, handoff: { handoff_id: '88888888-8888-4888-8888-888888888888', form: { fields: { api_key: 'test' } } } }) }));
+  await page.goto(`${process.env.STUDIO_BASE_URL || 'http://localhost:3100'}/builder`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.getByText('ALGO BOTS', { exact: true }).first().waitFor({ timeout: 60000 });
+  const cookies = page.getByRole('dialog', { name: 'Cookie consent options' }); if (await cookies.count()) await cookies.getByRole('button', { name: 'Essential Only', exact: true }).click();
+  const skip = page.locator('div.fixed.inset-0').getByRole('button', { name: 'Skip', exact: true }); if (await skip.count()) await skip.first().click();
+  await page.getByText('ALGO BOTS', { exact: true }).first().click();
+  await page.getByText('Build a trading strategy', { exact: true }).first().click();
+  await page.getByLabel('Strategy prompt').fill('Conditional portfolio test');
+  await page.waitForFunction(() => { const button = document.querySelector('button[aria-label="Send"]'); return button && !button.disabled; });
+  await page.locator('form').filter({ has: page.getByLabel('Strategy prompt') }).evaluate(form => form.requestSubmit());
+  await page.getByRole('button', { name: 'Convert fixed allocation to IF / ELSE tree', exact: true }).filter({ visible: true }).first().waitFor({ timeout: 30000 });
+  const auth = page.locator('div[role="dialog"][aria-modal="true"]');
+  if (await auth.count()) await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Convert fixed allocation to IF / ELSE tree', exact: true }).filter({ visible: true }).first().click();
+  assert.ok(await page.getByLabel('Conditional listing symbol').filter({ visible: true }).count() > 0);
+  await page.getByLabel('Warmup session').filter({ visible: true }).first().fill('2025-12-29');
+  await page.getByLabel('Decision start').filter({ visible: true }).first().fill('2025-12-30');
+  await page.getByLabel('Final session').filter({ visible: true }).first().fill('2025-12-31');
+  await page.getByRole('button', { name: 'Run portfolio backtest', exact: true }).filter({ visible: true }).first().click({ force: true });
+  await page.getByRole('heading', { name: 'Real portfolio backtest', exact: true }).filter({ visible: true }).first().waitFor({ timeout: 15000 });
+  assert.equal(revisions.length, 1);
+  assert.equal(revisions[0].parent_revision, null);
+  await page.getByRole('button', { name: 'Run portfolio backtest', exact: true }).filter({ visible: true }).first().click({ force: true });
+  await page.waitForTimeout(300);
+  assert.equal(revisions.length, 2);
+  assert.equal(revisions[1].parent_revision, 1);
+  assert.equal(revisions[1].strategy_id, revisions[0].strategy_id);
+  await page.getByRole('checkbox', { name: /I reviewed the exact instruments/ }).filter({ visible: true }).first().check();
+  await page.getByRole('button', { name: 'Create Zerodha review handoff', exact: true }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: 'Approve in Zerodha Kite', exact: false }).filter({ visible: true }).first().waitFor();
+  await page.getByLabel('SMA lookback sessions').filter({ visible: true }).first().fill('40');
+  assert.equal(await page.getByRole('heading', { name: 'Real portfolio backtest', exact: true }).count(), 0, 'Semantic edit removes research and proposal review');
+  assert.equal(await page.getByRole('button', { name: 'Approve in Zerodha Kite', exact: false }).count(), 0, 'Semantic edit removes stale handoff');
+  const splitter = page.locator('[title="Click and drag to adjust width of Studio Workspace vs Crucible AI Chat"]').first();
+  const studio = page.locator('[data-tour="backtest-panel"]').first();
+  const before = await studio.boundingBox();
+  const box = await splitter.boundingBox();
+  await page.mouse.move(box.x + 2, box.y + 20); await page.mouse.down(); await page.mouse.move(1380, box.y + 20, { steps: 10 }); await page.mouse.up();
+  const after = await studio.boundingBox();
+  assert.ok(after.width > before.width * 1.25, 'Separator expands canvas toward full width');
+  assert.ok(Number(await studio.evaluate(element => element.style.width.replace('%', ''))) >= 95);
+  assert.deepEqual(errors, [], 'No portfolio browser runtime errors');
+  await page.screenshot({ path: 'test-results/production-portfolio-conditional.png', fullPage: true });
+  console.log('PASS portfolio Nodes: conditional conversion, release config, parent revision, research, proposal handoff, stale invalidation, full-width splitter.');
+ } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

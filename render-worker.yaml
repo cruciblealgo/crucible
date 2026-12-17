@@ -1,0 +1,31 @@
+# ==============================================================================
+# Crucible 1-Click Cloud Worker Blueprint (Zero Database Required)
+# ==============================================================================
+# Connects your 24/7 worker to https://www.cruciblealgo.com (your saved
+# strategies & portfolios) while executing orders strictly on your own Render
+# service using your own BYOK broker keys.
+# ==============================================================================
+services:
+  - type: worker
+    name: crucible-algo-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: npx tsx src/worker/algo-worker.ts
+    plan: starter
+    envVars:
+      - key: SELF_HOSTED
+        value: "true"
+      - key: PAPER_TRADING
+        value: "true"
+      - key: ALPACA_PAPER
+        value: "true"
+      - key: WORKER_AUTO_EXECUTE
+        value: "true"
+      - key: CRUCIBLE_HUB_URL
+        value: "https://www.cruciblealgo.com"
+      - key: CRUCIBLE_API_KEY
+        sync: false
+      - key: ALPACA_API_KEY
+        sync: false
+      - key: ALPACA_SECRET_KEY
+        sync: false

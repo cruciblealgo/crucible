@@ -1,0 +1,11 @@
+{
+  "name": "crucible-quant",
+  "version": "0.1.0",
+  "description": "Deterministic US & India equity/ETF backtesting, live market snapshots, and human-approved broker rebalance previews.",
+  "mcpServers": {
+    "crucible": {
+      "command": "npx",
+      "args": ["-y", "crucible-quant-cli", "mcp"]
+    }
+  }
+}
