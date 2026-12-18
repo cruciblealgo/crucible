@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cruciblealgo/crucible",
-  "description": "Free & Open-Source (AGPL-3.0) local quant backtesting, Tax-Loss Harvesting & BYOK broker MCP.",
+  "description": "Open-Core (AGPL-3.0) 27-tool local MCP & 1-click self-hosted worker for US/India equity & options backtesting, TLH, and BYOK execution.",
   "version": "1.1.0",
   "repository": {
     "url": "https://github.com/cruciblealgo/crucible",
@@ -11,7 +11,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/cruciblealgo/crucible/releases/download/v1.1.0/crucible.mcpb",
-      "fileSha256": "b43bdb3862838d9d93a768450e925f8b4a024beea1a42f0f20308810e74147db",
+      "fileSha256": "25e4f59c0eeee1695856b4aac2afb26aec4953d93a542611b044618a4e6c2ee7",
       "transport": {
         "type": "stdio"
       },

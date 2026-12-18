@@ -3,7 +3,7 @@
   "name": "crucible",
   "display_name": "Crucible Quant & Trading Engine",
   "version": "1.1.0",
-  "description": "Free & Open-Source (AGPL-3.0), 100% local-only BYOK quantitative research, backtesting, 30-day US Wash-Sale & Tax-Loss Harvesting, and multi-broker execution MCP server. Zero telemetry, zero paywalls.",
+  "description": "Open-Core (AGPL-3.0) 27-tool local BYOK MCP server for US/India equity & options backtesting, live option chains & Greeks, 30-day US Wash-Sale & Tax-Loss Harvesting, and multi-broker execution. Pairs with Crucible Cloud (Starter Free 1 live algo, Pro Trader, Advisor & Desk) or runs 100% locally.",
   "author": {
     "name": "Priyankit Raj / Crucible"
   },

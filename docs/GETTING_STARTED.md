@@ -1,6 +1,9 @@
-# Getting Started with Crucible Community Edition
+# Getting Started with Crucible (Open-Core & Self-Hosted Worker)
 
-Choose the setup path that matches how you want to run Crucible. Every path runs **100% on your own machine or your own cloud** with **Paper Trading enabled by default**.
+Choose the setup path that matches how you want to run Crucible. Every local and worker path runs **strictly on your own machine or your own cloud** with **Paper Trading enabled by default** (`PAPER_TRADING=true`).
+
+* **Local MCP & Worker (`AGPL-3.0`):** Free forever via `crucible.mcpb`, Cursor/Claude Code `stdio`, or Docker.
+* **Crucible Cloud (`cruciblealgo.com`):** **Starter (Free Forever)** includes 5 managed Amazon Bedrock prompts/day and **1 active live algo** synced 1-click to your self-hosted worker; **Pro Trader (`₹999/mo` / `$29/mo`)** unlocks 10Y equities & US/India Options/Futures backtesting + up to **5 live algos**; **Advisor & Desk (`₹4,999/mo` / `$199/mo`)** unlocks up to **25 multi-broker client sleeves**.
 
 ---
 

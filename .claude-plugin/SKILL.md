@@ -1,11 +1,11 @@
 ---
 name: crucible-quant
-description: Use Crucible's 23 local MCP tools for quantitative backtesting, US 30-day Wash-Sale & Tax-Loss Harvesting, portfolio drift rebalancing, and multi-broker BYOK execution.
+description: Use Crucible's 27 local MCP tools (or Crucible Cloud Starter/Pro/Advisor) for quantitative backtesting, live US/India option chains & Greeks, US 30-day Wash-Sale & Tax-Loss Harvesting, portfolio drift rebalancing, and multi-broker BYOK execution.
 ---
 
 # Crucible Quant & Execution Workflows
 
-All Crucible MCP tools execute **100% locally** against your own broker credentials (`PAPER_TRADING=true` by default). Never execute live orders without an explicit dry-run preview and user confirmation.
+All Crucible local MCP tools execute **100% locally** against your own broker credentials (`PAPER_TRADING=true` by default). For 24/7 cloud-synced execution, connect your self-hosted worker (`CRUCIBLE_API_KEY`) to Crucible Cloud (**Starter Free**: 1 live algo; **Pro Trader**: up to 5 live algos + 10Y/options backtesting; **Advisor & Desk**: up to 25 client sleeves). Never execute live orders without an explicit dry-run preview and user confirmation.
 
 ## 1. Tax-Loss Harvesting & US 30-Day Wash-Sale Check
 1. Call `get_portfolio_holdings` or `manage_brokers` (`action: "holdings"`) to inspect current positions and unrealized P&L.
