@@ -1,0 +1,178 @@
+{
+  "manifest_version": "0.3",
+  "name": "crucible",
+  "display_name": "Crucible Quant & Trading Engine",
+  "version": "1.1.0",
+  "description": "Free & Open-Source (AGPL-3.0), 100% local-only BYOK quantitative research, backtesting, 30-day US Wash-Sale & Tax-Loss Harvesting, and multi-broker execution MCP server. Zero telemetry, zero paywalls.",
+  "author": {
+    "name": "Priyankit Raj / Crucible"
+  },
+  "license": "AGPL-3.0",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.cjs"
+      ],
+      "env": {
+        "SELF_HOSTED": "true",
+        "PAPER_TRADING": "${user_config.paper_trading}",
+        "ALPACA_API_KEY": "${user_config.alpaca_api_key}",
+        "ALPACA_SECRET_KEY": "${user_config.alpaca_secret_key}",
+        "ALPACA_PAPER": "${user_config.paper_trading}",
+        "TRADIER_ACCESS_TOKEN": "${user_config.tradier_access_token}",
+        "TRADIER_ACCOUNT_ID": "${user_config.tradier_account_id}",
+        "PUBLIC_API_SECRET": "${user_config.public_api_secret}",
+        "PUBLIC_ACCOUNT_ID": "${user_config.public_account_id}",
+        "DHAN_CLIENT_ID": "${user_config.dhan_client_id}",
+        "DHAN_ACCESS_TOKEN": "${user_config.dhan_access_token}",
+        "ZERODHA_API_KEY": "${user_config.zerodha_api_key}",
+        "ZERODHA_ACCESS_TOKEN": "${user_config.zerodha_access_token}",
+        "UPSTOX_ACCESS_TOKEN": "${user_config.upstox_access_token}",
+        "NVIDIA_API_KEY": "${user_config.nvidia_api_key}",
+        "OPENAI_API_KEY": "${user_config.openai_api_key}",
+        "ANTHROPIC_API_KEY": "${user_config.anthropic_api_key}",
+        "GEMINI_API_KEY": "${user_config.gemini_api_key}",
+        "OPENROUTER_API_KEY": "${user_config.openrouter_api_key}",
+        "OLLAMA_BASE_URL": "${user_config.ollama_base_url}"
+      }
+    }
+  },
+  "user_config": {
+    "paper_trading": {
+      "type": "boolean",
+      "title": "Paper Trading Mode (Recommended)",
+      "description": "Keep enabled to default all broker execution and rebalance tools to Paper / Dry-Run mode.",
+      "default": true,
+      "required": false
+    },
+    "alpaca_api_key": {
+      "type": "string",
+      "title": "Alpaca API Key",
+      "description": "Your Alpaca Paper or Live API Key ID.",
+      "sensitive": true,
+      "required": false
+    },
+    "alpaca_secret_key": {
+      "type": "string",
+      "title": "Alpaca Secret Key",
+      "description": "Your Alpaca Paper or Live Secret Key.",
+      "sensitive": true,
+      "required": false
+    },
+    "tradier_access_token": {
+      "type": "string",
+      "title": "Tradier Access Token",
+      "description": "Optional Tradier Sandbox or Live Personal Access Token.",
+      "sensitive": true,
+      "required": false
+    },
+    "tradier_account_id": {
+      "type": "string",
+      "title": "Tradier Account ID",
+      "description": "Optional Tradier Account ID.",
+      "required": false
+    },
+    "public_api_secret": {
+      "type": "string",
+      "title": "Public.com API Secret",
+      "description": "Optional Public.com API Secret Key.",
+      "sensitive": true,
+      "required": false
+    },
+    "public_account_id": {
+      "type": "string",
+      "title": "Public.com Account ID",
+      "description": "Optional Public.com Account ID.",
+      "required": false
+    },
+    "dhan_client_id": {
+      "type": "string",
+      "title": "Dhan Client ID (India)",
+      "description": "Optional DhanHQ Client ID.",
+      "required": false
+    },
+    "dhan_access_token": {
+      "type": "string",
+      "title": "Dhan Access Token (India)",
+      "description": "Optional DhanHQ Access Token.",
+      "sensitive": true,
+      "required": false
+    },
+    "zerodha_api_key": {
+      "type": "string",
+      "title": "Zerodha Kite API Key (India)",
+      "description": "Optional Zerodha Kite Connect API Key.",
+      "sensitive": true,
+      "required": false
+    },
+    "zerodha_access_token": {
+      "type": "string",
+      "title": "Zerodha Kite Access Token (India)",
+      "description": "Optional Zerodha Kite Connect Access Token.",
+      "sensitive": true,
+      "required": false
+    },
+    "upstox_access_token": {
+      "type": "string",
+      "title": "Upstox Access Token (India)",
+      "description": "Optional Upstox Access Token.",
+      "sensitive": true,
+      "required": false
+    },
+    "nvidia_api_key": {
+      "type": "string",
+      "title": "NVIDIA NIM API Key (Recommended Free BYOK)",
+      "description": "Optional free personal nvapi- key from https://build.nvidia.com for local prototyping.",
+      "sensitive": true,
+      "required": false
+    },
+    "openai_api_key": {
+      "type": "string",
+      "title": "OpenAI API Key (Optional BYOK)",
+      "description": "Optional BYOK OpenAI API key for strategy synthesis.",
+      "sensitive": true,
+      "required": false
+    },
+    "anthropic_api_key": {
+      "type": "string",
+      "title": "Anthropic API Key (Optional BYOK)",
+      "description": "Optional BYOK Anthropic API key.",
+      "sensitive": true,
+      "required": false
+    },
+    "gemini_api_key": {
+      "type": "string",
+      "title": "Google Gemini API Key (Optional BYOK)",
+      "description": "Optional BYOK Google Gemini API key.",
+      "sensitive": true,
+      "required": false
+    },
+    "openrouter_api_key": {
+      "type": "string",
+      "title": "OpenRouter API Key (Optional BYOK)",
+      "description": "Optional BYOK OpenRouter API key.",
+      "sensitive": true,
+      "required": false
+    },
+    "ollama_base_url": {
+      "type": "string",
+      "title": "Local Ollama Base URL (Optional)",
+      "description": "Optional local Ollama OpenAI-compatible URL (e.g. http://localhost:11434/v1).",
+      "default": "http://localhost:11434/v1",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

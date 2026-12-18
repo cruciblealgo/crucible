@@ -1,0 +1,47 @@
+{
+  "name": "Crucible | Algorithmic Execution Infrastructure",
+  "short_name": "Crucible",
+  "description": "Institutional Quantitative Infrastructure for Building, Backtesting, and Executing Algorithmic Strategies on Indian Markets.",
+  "start_url": "/terminal",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["finance", "business", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Live Terminal",
+      "url": "/terminal",
+      "description": "View live market orders and active strategy telemetry"
+    },
+    {
+      "name": "Strategy Studio",
+      "url": "/builder",
+      "description": "Design and compile autonomous quantitative strategies"
+    },
+    {
+      "name": "Pre-Flight Diagnostics",
+      "url": "/brokers",
+      "description": "Audit broker connections and market calendar"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": "1.1",
+  "name": "Crucible",
+  "url": "https://www.cruciblealgo.com",
+  "description": "Plain-English algorithmic trading studio, US & India cash-equity backtesting, systematic portfolio rebalancing, non-custodial BYOK routing (Zerodha, Dhan, Alpaca, Tradier, Public.com), and Remote MCP Server.",
+  "verified_brokers": {
+    "india": ["ZERODHA", "DHAN"],
+    "us": ["ALPACA", "TRADIER", "PUBLIC"]
+  },
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://www.cruciblealgo.com/llms.txt",
+      "description": "Concise overview of Crucible capabilities, verified BYOK brokers, pricing, /compare pages, and MCP tools."
+    },
+    {
+      "type": "llms-full-txt",
+      "url": "https://www.cruciblealgo.com/llms-full.txt",
+      "description": "Full technical specification for Crucible execution scope, verified brokers, MCP server, and disclosures."
+    },
+    {
+      "type": "mcp-server",
+      "url": "https://www.cruciblealgo.com/api/mcp/server",
+      "manifest": "https://www.cruciblealgo.com/.well-known/mcp.json",
+      "setup": "https://www.cruciblealgo.com/mcp",
+      "description": "Streamable HTTP JSON-RPC 2.0 Remote MCP Server for AI agents."
+    },
+    {
+      "type": "compare-hub",
+      "url": "https://www.cruciblealgo.com/compare",
+      "pages": [
+        "https://www.cruciblealgo.com/compare/crucible-vs-composer",
+        "https://www.cruciblealgo.com/compare/crucible-vs-nexustrade",
+        "https://www.cruciblealgo.com/compare/crucible-vs-quantconnect",
+        "https://www.cruciblealgo.com/compare/crucible-vs-tradingview",
+        "https://www.cruciblealgo.com/compare/crucible-vs-tradetron",
+        "https://www.cruciblealgo.com/compare/crucible-vs-streak"
+      ],
+      "description": "Objective US & India quant platform comparison pages."
+    },
+    {
+      "type": "sitemap",
+      "url": "https://www.cruciblealgo.com/sitemap.xml",
+      "description": "XML sitemap of public Crucible pages, comparison pages, guides, and strategy specifications."
+    }
+  ]
+}

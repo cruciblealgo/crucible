@@ -1,0 +1,13 @@
+{
+  "name": "crucible-quant",
+  "version": "0.1.0",
+  "description": "Deterministic US & India equity/ETF backtesting, market snapshots, and human-approved broker rebalance previews.",
+  "homepage": "https://www.cruciblealgo.com/mcp",
+  "license": "MIT",
+  "mcpServers": {
+    "crucible": {
+      "command": "npx",
+      "args": ["-y", "crucible-quant-cli", "mcp"]
+    }
+  }
+}

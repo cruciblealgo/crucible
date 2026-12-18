@@ -1,0 +1,92 @@
+databases:
+  - name: crucible-db
+    plan: free
+    databaseName: crucible
+    user: crucible
+
+services:
+  - type: web
+    name: crucible-studio
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: SELF_HOSTED
+        value: "true"
+      - key: NEXT_PUBLIC_SELF_HOSTED
+        value: "true"
+      - key: PAPER_TRADING
+        value: "true"
+      - key: ALPACA_PAPER
+        value: "true"
+      - key: ENABLE_SELF_HOSTED_EMAILS
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crucible-db
+          property: connectionString
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: ALPACA_API_KEY
+        sync: false
+      - key: ALPACA_SECRET_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: worker
+    name: crucible-algo-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: npx tsx src/worker/algo-worker.ts
+    plan: starter
+    envVars:
+      - key: SELF_HOSTED
+        value: "true"
+      - key: PAPER_TRADING
+        value: "true"
+      - key: WORKER_AUTO_EXECUTE
+        value: "false"
+      - key: ALPACA_PAPER
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crucible-db
+          property: connectionString
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      # ── US BYOK Brokers (Equities, ETFs & Options) ──
+      - key: ALPACA_API_KEY
+        sync: false
+      - key: ALPACA_SECRET_KEY
+        sync: false
+      - key: TRADIER_ACCESS_TOKEN
+        sync: false
+      - key: TRADIER_ACCOUNT_ID
+        sync: false
+      - key: PUBLIC_API_SECRET
+        sync: false
+      - key: PUBLIC_ACCOUNT_ID
+        sync: false
+      - key: SCHWAB_ACCESS_TOKEN
+        sync: false
+      - key: SCHWAB_ACCOUNT_HASH
+        sync: false
+      - key: IBKR_ACCESS_TOKEN
+        sync: false
+      - key: IBKR_ACCOUNT_ID
+        sync: false
+      # ── India BYOK Brokers (Equities & Multi-Leg Options) ──
+      - key: ZERODHA_API_KEY
+        sync: false
+      - key: ZERODHA_ACCESS_TOKEN
+        sync: false
+      - key: DHAN_ACCESS_TOKEN
+        sync: false
+      - key: DHAN_CLIENT_ID
+        sync: false
+      - key: UPSTOX_ACCESS_TOKEN
+        sync: false

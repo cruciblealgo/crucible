@@ -1,0 +1,181 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Crucible Community Edition — 1-Click Self-Hosted 24/7 Algo Worker on AWS EC2
+  with a dedicated Static Elastic IP (recommended for India SEBI/NSE broker IP whitelisting
+  in ap-south-1 Mumbai or low-latency US execution in us-east-1 Virginia).
+  Boots safely with PAPER_TRADING=true and WORKER_AUTO_EXECUTE=false.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: 1. Crucible Hub Connection (Zero Local Database Required)
+        Parameters:
+          - CrucibleHubUrl
+          - CrucibleApiKey
+          - RepoUrl
+      - Label:
+          default: 2. BYOK Broker Credentials (Stored Only on Your Instance)
+        Parameters:
+          - AlpacaApiKey
+          - AlpacaSecretKey
+          - TradierAccessToken
+          - PublicApiSecret
+          - ZerodhaApiKey
+          - ZerodhaAccessToken
+          - DhanAccessToken
+          - DhanClientId
+          - UpstoxAccessToken
+      - Label:
+          default: 3. Execution Safety & Instance Sizing
+        Parameters:
+          - PaperTrading
+          - WorkerAutoExecute
+          - InstanceType
+
+Parameters:
+  CrucibleHubUrl:
+    Type: String
+    Default: https://www.cruciblealgo.com
+    Description: Crucible Hub URL to pull your saved strategies and deployments.
+  CrucibleApiKey:
+    Type: String
+    NoEcho: true
+    Description: Your Crucible API key (cr_live_...) generated from Crucible Hub.
+  RepoUrl:
+    Type: String
+    Default: https://github.com/cruciblealgo/crucible.git
+    Description: Open-source Crucible Git repository URL.
+  PaperTrading:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Keep 'true' initially to verify paper execution before risking live capital.
+  WorkerAutoExecute:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: Keep 'false' until you verify worker logs; set to 'true' to enable autonomous order placement.
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small, t3.medium]
+    Description: EC2 instance size (t3.micro is eligible for AWS Free Tier credits).
+  AlpacaApiKey:
+    Type: String
+    NoEcho: true
+    Default: ''
+  AlpacaSecretKey:
+    Type: String
+    NoEcho: true
+    Default: ''
+  TradierAccessToken:
+    Type: String
+    NoEcho: true
+    Default: ''
+  PublicApiSecret:
+    Type: String
+    NoEcho: true
+    Default: ''
+  ZerodhaApiKey:
+    Type: String
+    NoEcho: true
+    Default: ''
+  ZerodhaAccessToken:
+    Type: String
+    NoEcho: true
+    Default: ''
+  DhanAccessToken:
+    Type: String
+    NoEcho: true
+    Default: ''
+  DhanClientId:
+    Type: String
+    Default: ''
+  UpstoxAccessToken:
+    Type: String
+    NoEcho: true
+    Default: ''
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+  WorkerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Crucible Algo Worker — outbound-only HTTPS (zero open inbound ports)
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+
+  WorkerInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref LatestAmiId
+      SecurityGroupIds:
+        - !GetAtt WorkerSecurityGroup.GroupId
+      Tags:
+        - Key: Name
+          Value: crucible-algo-worker
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euo pipefail
+          dnf update -y
+          dnf install -y docker git
+          systemctl enable --now docker
+
+          mkdir -p /opt/crucible
+          cat <<'EOF' > /opt/crucible/.env
+          SELF_HOSTED=true
+          PAPER_TRADING=${PaperTrading}
+          WORKER_AUTO_EXECUTE=${WorkerAutoExecute}
+          ALPACA_PAPER=${PaperTrading}
+          CRUCIBLE_HUB_URL=${CrucibleHubUrl}
+          CRUCIBLE_API_KEY=${CrucibleApiKey}
+          ALPACA_API_KEY=${AlpacaApiKey}
+          ALPACA_SECRET_KEY=${AlpacaSecretKey}
+          TRADIER_ACCESS_TOKEN=${TradierAccessToken}
+          PUBLIC_API_SECRET=${PublicApiSecret}
+          ZERODHA_API_KEY=${ZerodhaApiKey}
+          ZERODHA_ACCESS_TOKEN=${ZerodhaAccessToken}
+          DHAN_ACCESS_TOKEN=${DhanAccessToken}
+          DHAN_CLIENT_ID=${DhanClientId}
+          UPSTOX_ACCESS_TOKEN=${UpstoxAccessToken}
+          EOF
+          chmod 600 /opt/crucible/.env
+
+          git clone --depth 1 "${RepoUrl}" /opt/crucible/repo
+          cd /opt/crucible/repo
+          docker build -t crucible-worker:latest .
+          docker run -d \
+            --name crucible-algo-worker \
+            --restart unless-stopped \
+            --env-file /opt/crucible/.env \
+            crucible-worker:latest \
+            npx tsx src/worker/algo-worker.ts
+
+  WorkerStaticIP:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref WorkerInstance
+
+Outputs:
+  StaticOutboundIP:
+    Description: Dedicated static IPv4 address — whitelist this IP in Zerodha, Dhan, Upstox, or broker API settings.
+    Value: !Ref WorkerStaticIP
+  InstanceId:
+    Description: EC2 Instance ID running crucible-algo-worker.
+    Value: !Ref WorkerInstance
+  SafetyMode:
+    Description: Initial execution guardrails applied at launch.
+    Value: !Sub "PAPER_TRADING=${PaperTrading}, WORKER_AUTO_EXECUTE=${WorkerAutoExecute}"
